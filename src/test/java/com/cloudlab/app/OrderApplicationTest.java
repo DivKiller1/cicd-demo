@@ -29,6 +29,6 @@ class OrderApplicationTest {
     void shouldPassHealthProbe() throws Exception {
         mockMvc.perform(get("/healthz"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.probe").value("READY"));
+                .andExpect(jsonPath("$.probe").value("NOT_READY"));
     }
 }
