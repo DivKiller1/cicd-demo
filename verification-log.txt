@@ -1,0 +1,9 @@
+NAME                            READY   STATUS    RESTARTS   AGE
+order-service-8bcdd4784-8cbdw   1/1     Running   0          2m44s
+order-service-8bcdd4784-nhg5g   1/1     Running   0          2m44s
+deployment.apps/order-service 
+REVISION  CHANGE-CAUSE
+2         <none>
+3         <none>
+
+{"version":"1.0.0-local","status":"OPERATIONAL","service":"order-service"}
