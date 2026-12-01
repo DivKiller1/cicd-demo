@@ -1,9 +1,25 @@
-NAME                            READY   STATUS    RESTARTS   AGE
-order-service-8bcdd4784-8cbdw   1/1     Running   0          2m44s
-order-service-8bcdd4784-nhg5g   1/1     Running   0          2m44s
+== Before rollback (broken tag set) ==
+NAME                            READY   STATUS             RESTARTS   AGE
+order-service-8bcdd4784-h92v2   1/1     Running            0          65s
+order-service-8bcdd4784-k5kr9   1/1     Running            0          65s
+order-service-d68976b47-fmsdr   0/1     ImagePullBackOff   0          25s
+== Rollback ==
+Warning: resource deployments/order-service was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+deployment "order-service" successfully rolled out
+
+real	0m0.235s
+user	0m0.111s
+sys	0m0.062s
+== After rollback ==
+NAME                            READY   STATUS        RESTARTS   AGE
+order-service-8bcdd4784-h92v2   1/1     Running       0          65s
+order-service-8bcdd4784-k5kr9   1/1     Running       0          65s
+order-service-d68976b47-fmsdr   0/1     Terminating   0          25s
 deployment.apps/order-service 
 REVISION  CHANGE-CAUSE
 2         <none>
 3         <none>
 
-{"version":"1.0.0-local","status":"OPERATIONAL","service":"order-service"}
+StrategyType:           RollingUpdate
+RollingUpdateStrategy:  0 max unavailable, 1 max surge
+{"status":"OPERATIONAL","service":"order-service","version":"1.0.0-local"}
