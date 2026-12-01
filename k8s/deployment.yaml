@@ -24,6 +24,10 @@ spec:
           image: IMAGE_PLACEHOLDER
           ports:
             - containerPort: 8080
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", "5"]
           env:
             - name: APP_VERSION
               value: "VERSION_PLACEHOLDER"
